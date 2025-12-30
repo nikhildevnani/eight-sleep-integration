@@ -96,16 +96,16 @@ ATTR_ALARM_ID = "Alarm ID"
 _LOGGER = logging.getLogger(__name__)
 
 EIGHT_USER_SENSORS = [
-    "current_sleep_fitness_score",
-    "current_sleep_quality_score",
-    "current_sleep_routine_score",
-    "time_slept",
-    "current_heart_rate",
-    "current_hrv",
-    "current_breath_rate",
+    # "current_sleep_fitness_score",
+    # "current_sleep_quality_score",
+    # "current_sleep_routine_score",
+    # "time_slept",
+    # "current_heart_rate",
+    # "current_hrv",
+    # "current_breath_rate",
     "bed_temperature",
     "target_heating_temp",
-    "sleep_stage",
+    # "sleep_stage",
     "next_alarm",
     "bed_state_type",
     "presence_start",
@@ -116,10 +116,10 @@ EIGHT_USER_SENSORS = [
 EIGHT_HEAT_SENSORS = ["bed_state"]
 EIGHT_ROOM_SENSORS = [
     "room_temperature",
-    "need_priming",
-    "is_priming",
-    "has_water",
-    "last_prime",
+    # "need_priming",
+    # "is_priming",
+    # "has_water",
+    # "last_prime",
 ]
 
 VALID_TARGET_HEAT = vol.All(vol.Coerce(int), vol.Clamp(min=-100, max=100))
@@ -229,27 +229,27 @@ async def async_setup_entry(
     )
 
     # Set up all the new sensor modules
-    await sleep_stage_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_stage_sensor.async_setup_entry(hass, entry, async_add_entities)
     await environmental_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await heart_rate_variability_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await device_health_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await respiratory_rate_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await historical_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await biometric_trends_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_duration_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_quality_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_efficiency_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await connection_status_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await health_metrics_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_analytics_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await device_monitoring_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await heart_rate_variability_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await device_health_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await respiratory_rate_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await historical_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await biometric_trends_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_duration_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_quality_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_efficiency_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await connection_status_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await health_metrics_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_analytics_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await device_monitoring_sensor.async_setup_entry(hass, entry, async_add_entities)
     await presence_detection_sensor.async_setup_entry(hass, entry, async_add_entities)
     await alarm_management_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await biometric_trends_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_duration_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_quality_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await sleep_efficiency_sensor.async_setup_entry(hass, entry, async_add_entities)
-    await connection_status_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await biometric_trends_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_duration_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_quality_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await sleep_efficiency_sensor.async_setup_entry(hass, entry, async_add_entities)
+    # await connection_status_sensor.async_setup_entry(hass, entry, async_add_entities)
 
 class EightHeatSensor(EightSleepBaseEntity, SensorEntity):
     """Representation of an eight sleep heat-based sensor."""
